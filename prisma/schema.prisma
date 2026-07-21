@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// Core user model, required by the NextAuth credentials + Prisma adapter
+// setup in app/api/auth/[...nextauth]/route.js. Add your own fields as needed.
+model User {
+  id            String    @id @default(uuid()) @db.Uuid
+  email         String?   @unique
+  password      String?
+  username      String?
+  image         String? // requested by google
+  name          String? // requested by google
+  emailVerified DateTime? // requested by google
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  accounts      Account[]
+}
+
+// Required by @next-auth/prisma-adapter to link OAuth provider accounts
+// (e.g. Google) to a User.
+model Account {
+  id                 String    @id @default(uuid()) @db.Uuid
+  userId             String    @db.Uuid
+  providerType       String
+  provider           String
+  providerAccountId  String
+  refreshToken       String?
+  accessToken        String?
+  accessTokenExpires DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+  user               User      @relation(fields: [userId], references: [id])
+
+  @@unique([provider, providerAccountId])
+}
+
+// SAMPLE MODEL — copy this pattern to define your own domain models.
+// Uncomment, adjust the fields, then run:
+//   npx prisma migrate dev --name add_sample_item
+//
+// model SampleItem {
+//   id          String   @id @default(uuid()) @db.Uuid
+//   name        String
+//   description String?
+//   createdAt   DateTime @default(now())
+//   updatedAt   DateTime @updatedAt
+// }
