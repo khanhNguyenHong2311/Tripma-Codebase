@@ -54,16 +54,10 @@ structured and how new code should be implemented.
 Location:
 
 ```
-rules/
+rules/AGENTS.md
 ```
 
-Includes:
-
-- `general.mdc`
-- `frontend.mdc`
-- `backend.mdc`
-
-These documents define the project's:
+This documents define the project's:
 
 - architecture
 - coding conventions
