@@ -1,3 +1,7 @@
+// ⚠️ This schema.prisma is only a template/example. It does NOT contain
+// the real project data. The real database schema is in
+// rules/Database_summary.md — read it and add the matching models here.
+
 generator client {
   provider = "prisma-client-js"
 }

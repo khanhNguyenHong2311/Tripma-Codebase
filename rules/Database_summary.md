@@ -1,136 +1,137 @@
-
 ---
 
-# 📘 **Database – `tripma`** (PostgreSQL, via Prisma — see `prisma/schema.prisma`)
+# 📘 Database – `tripma` (PostgreSQL via Prisma) — real schema, to be added into prisma/schema.prisma
 
-## **Entities & Relationships (Concise Definition)**
+## **Entities & Relationships (Detailed Definition)**
 
-```
+```text
 User {
-    id PK (uuid)
-    email UNIQUE (nullable)
-    password (nullable)
-    username (nullable)
-    image (nullable)          // from Google OAuth
-    name (nullable)           // from Google OAuth
-    emailVerified (nullable)  // from Google OAuth
-    createdAt
-    updatedAt
+    id                 String   PK (uuid, @default(uuid()))
+    email              String?  UNIQUE (nullable)
+    password           String?  (nullable)
+    username           String?  (nullable)
+    image              String?  (nullable) // from Google OAuth
+    name               String?  (nullable) // from Google OAuth
+    emailVerified      DateTime?(nullable) // from Google OAuth
+    createdAt          DateTime @default(now())
+    updatedAt          DateTime @updatedAt
 }
 
 Account {
-    id PK (uuid)
-    userId FK -> User.id
-    providerType
-    provider
-    providerAccountId
-    refreshToken (nullable)
-    accessToken (nullable)
-    accessTokenExpires (nullable)
-    createdAt
-    updatedAt
+    id                 String   PK (uuid, @default(uuid()))
+    userId             String   FK -> User.id
+    providerType       String
+    provider           String
+    providerAccountId  String
+    refreshToken       String?  (nullable)
+    accessToken        String?  (nullable)
+    accessTokenExpires DateTime?(nullable)
+    createdAt          DateTime @default(now())
+    updatedAt          DateTime @updatedAt
+    
     UNIQUE(provider, providerAccountId)
 }
 
 Flight {
-    flightId PK (uuid)
-    fromCity
-    toCity
-    type BOOLEAN            // true = round-trip, false = one-way
-    imgPath
-    subtotalPrice
-    taxesAndFees
-    baggageFees
-    airlineName
-    duration                // format "Xh Ymin"
-    numberofStops
-    stopsInfo (nullable)
-    fromToTime              // format "7:00AM - 4:15PM"
-    Date                    // departure date/time
+    flightId           String   PK (uuid, @default(uuid()))
+    fromCity           String
+    toCity             String
+    type               Boolean  // True = round-trip, False = one-way
+    imgPath            String
+    subtotalPrice      Float
+    taxesAndFees       Float
+    baggageFees        Float
+    airlineName        String
+    duration           String   // Format: "Xh Ymin"
+    numberofStops      Int
+    stopsInfo          String?  (nullable)
+    fromToTime         String   // Format: "7:00AM - 4:15PM"
+    Date               DateTime // Departure date/time
 }
 
 Seat {
-    flightId FK -> Flight.flightId
-    seatNumber
-    type                    // "Economy" or "Business"
-    available BOOLEAN
-    price
-    PK(flightId, seatNumber)
+    flightId           String   FK -> Flight.flightId
+    seatNumber         String
+    type               String   // "Economy" or "Business"
+    available          Boolean
+    price              Float
+    
+    PK(flightId, seatNumber) // Composite Primary Key
 }
 
 FlightDeals {
-    id PK (uuid)
-    placeName
-    city
-    imgPath
-    price
-    description
+    id                 String   PK (uuid, @default(uuid()))
+    placeName          String
+    city               String
+    imgPath            String
+    price              Float
+    description        String
 }
 
 UniquePlaces {
-    id PK (uuid)
-    placeName
-    city
-    imgPath
-    price
-    description
-    motivation
+    id                 String   PK (uuid, @default(uuid()))
+    placeName          String
+    city               String
+    imgPath            String
+    price              Float
+    description        String
+    motivation         String
 }
 
 CommentSection {
-    id PK (uuid)
-    userId FK -> User.id
-    date
-    rate INT
-    description
+    id                 String   PK (uuid, @default(uuid()))
+    userId             String   FK -> User.id
+    date               DateTime
+    rate               Int
+    description        String
 }
 
 Booking {
-    id PK (uuid)
-    userId FK -> User.id (nullable, guest checkout allowed)
-    departingFlightId FK -> Flight.flightId
-    returningFlightId FK -> Flight.flightId (nullable)
-    departingSeat
-    arrivingSeat (nullable)
-    baggageFees
-    upgradeFees
-    total
-    confirmationMessage      // unique human-readable code
-    createdAt
+    id                  String   PK (uuid, @default(uuid()))
+    userId              String?  FK -> User.id (nullable, guest checkout allowed)
+    departingFlightId   String   FK -> Flight.flightId
+    returningFlightId   String?  FK -> Flight.flightId (nullable, no returning flight for one-way)
+    departingSeat       String
+    arrivingSeat        String?  (nullable, no arriving seat for one-way)
+    baggageFees         Float
+    upgradeFees         Float
+    total               Float
+    confirmationMessage String   // Booking confirmation message
+    createdAt           DateTime @default(now())
 }
 
 PassengerInfo {
-    id PK (uuid)
-    bookingId FK -> Booking.id
-    firstName
-    middleName (nullable)
-    lastName
-    suffix (nullable)
-    dateOfBirth
-    email
-    phone
-    redressNumber (nullable)
-    knownTravelerNumber (nullable)
+    id                  String   PK (uuid, @default(uuid()))
+    firstName           String
+    middleName          String?  (nullable)
+    lastName            String
+    suffix              String?  (nullable)
+    dateOfBirth         DateTime
+    email               String
+    phone               String
+    redressNumber       String?  (nullable)
+    knownTravelerNumber String?  (nullable)
+    bookingId           String   FK -> Booking.id
 }
 
 PaymentInfo {
-    id PK (uuid)
-    bookingId FK -> Booking.id
-    paymentType
-    nameOnCard
-    cardNumber
-    ccv
-    date
-    expireDate
-    createdAt
-    updatedAt
+    id                  String   PK (uuid, @default(uuid()))
+    paymentType         String
+    bookingId           String   FK -> Booking.id
+    nameOnCard          String
+    cardNumber          String
+    ccv                 String
+    date                DateTime
+    expireDate          DateTime
+    createdAt           DateTime @default(now())
+    updatedAt           DateTime @updatedAt
 }
 
 ShareItinerary {
-    id PK (uuid)
-    bookingId FK -> Booking.id
-    email
-    createdAt
+    id                  String   PK (uuid, @default(uuid()))
+    bookingId           String   FK -> Booking.id
+    email               String
+    createdAt           DateTime @default(now())
 }
 ```
 
@@ -138,7 +139,7 @@ ShareItinerary {
 
 ## **Relationships Overview**
 
-```
+```text
 User 1—N Account
 User 1—N Booking (nullable — guest bookings have no User)
 User 1—N CommentSection
@@ -158,36 +159,35 @@ FlightDeals, UniquePlaces — standalone (no FK), used for homepage content
 
 ## **ERD Compact**
 
-```
-User
- ├── Account
- ├── CommentSection
- └── Booking ─┬── PassengerInfo
-              ├── PaymentInfo
-              └── ShareItinerary
+```mermaid
+erDiagram
+    User ||--o{ Account : "has"
+    User ||--o{ CommentSection : "writes"
+    User ||--o{ Booking : "makes (optional)"
 
-Flight
- ├── Seat
- └── Booking (DepartingFlight / ReturningFlight)
+    Flight ||--o{ Seat : "has"
+    Flight ||--o{ Booking : "departing"
+    Flight ||--o{ Booking : "returning (optional)"
 
-FlightDeals, UniquePlaces (standalone)
+    Booking ||--o{ PassengerInfo : "contains"
+    Booking ||--o{ PaymentInfo : "paid via"
+    Booking ||--o{ ShareItinerary : "shared with"
+
+    %% Standalone Tables
+    FlightDeals
+    UniquePlaces
 ```
 
 ---
 
 ## **Usage Notes for Code Generators**
 
-* All PK fields are `uuid` (`@default(uuid())`), not auto-increment
-  integers.
-* `Booking.userId` is **nullable** — the app supports guest checkout, so
-  do not assume a session user exists when creating a booking.
-* `Booking.returningFlightId` / `arrivingSeat` are **nullable** — one-way
-  trips have no returning flight or arriving seat.
-* `Seat` uses a **composite primary key** `(flightId, seatNumber)`, not a
-  single `id`.
-* `Flight.type` and other booleans are plain `Boolean`, not string enums —
-  there are no Prisma `enum` types in this schema.
-* No cascade delete rules are defined → default Prisma/Postgres behavior
-  applies (deletes will fail on referenced rows unless handled in code).
-* `User.password` is nullable because Google-authenticated users have no
-  local password.
+* All standalone entity IDs use UUIDs (`@default(uuid())`). `Seat` uses the composite primary key `(flightId, seatNumber)`.
+* **Data Types Matter**: Fields like prices and fees are `Float` (not Int or Decimal). Flags are strictly `Boolean`.
+* `Booking.userId` is **nullable** — the app supports guest checkout, so do not assume a session user exists when creating a booking.
+* `Booking.returningFlightId` / `arrivingSeat` are **nullable** — one-way trips have no returning flight or arriving seat.
+* `Seat` uses a **composite primary key** `(flightId, seatNumber)`, not a single `id`.
+* `Flight.type` and other booleans are plain `Boolean`, not string enums — there are no Prisma `enum` types in this schema.
+* No explicit `onDelete` rules are defined. Default Prisma/PostgreSQL behavior depends on whether each relation is optional or required.
+* `User.password` is nullable because Google-authenticated users have no local password.
+

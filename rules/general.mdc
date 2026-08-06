@@ -69,7 +69,9 @@ fix(booking): correct baggage fee calculation
 * Add a short comment only where the business rule is non-obvious (this
   codebase marks some of these with `BR-<AREA>-<NUMBER>` or `UC-<NUMBER>`
   tags referencing the spec — keep that convention when it applies).
-
+* Before generating or editing any Prisma model, always read both
+  `prisma/schema.prisma` (current state) and `rules/Database_summary.md`
+  (real schema) together — never rely on one alone.
 ### ⚡ Example Prompts
 
 * "Add a new Next.js API route under app/api/hotels that lists hotel deals."
