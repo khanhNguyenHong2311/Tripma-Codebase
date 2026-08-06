@@ -1,5 +1,3 @@
----
-
 # 📘 Database – `tripma` (PostgreSQL via Prisma) — real schema, to be added into prisma/schema.prisma
 
 ## **Entities & Relationships (Detailed Definition)**

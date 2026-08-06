@@ -1,6 +1,3 @@
----
-alwaysApply: false
----
 ## 🧱 1. Backend Rules (Next.js API Route Handlers + Prisma)
 
 There is no standalone backend service (no NestJS, no Express server). The
