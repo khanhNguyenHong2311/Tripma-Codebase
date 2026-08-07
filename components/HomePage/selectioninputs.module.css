@@ -1,0 +1,500 @@
+.hero {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 700px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  padding: 8px 0 160px;
+  background: #fff;
+}
+
+.heroMap {
+  z-index: 0;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.heroTitle {
+  z-index: 1;
+  width: min(756px, calc(100% - 32px));
+  height: 265px;
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.heroTitle img {
+  width: 100%;
+  height: 100%;
+}
+
+.controls {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  width: min(1200px, calc(100% - 48px));
+  height: 48px;
+  align-items: flex-start;
+  flex: 0 0 auto;
+  border: 1px solid #cbd4e6;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow:
+    0 2px 4px rgba(7, 4, 146, 0.1),
+    0 24px 60px rgba(6, 47, 125, 0.05),
+    0 12px 24px rgba(27, 59, 119, 0.05);
+}
+
+.flexField,
+.scheduleField,
+.passengerField {
+  position: relative;
+  height: 48px;
+  min-width: 0;
+  background: #fff;
+}
+
+.flexField {
+  flex: 1 1 0;
+}
+
+.scheduleField {
+  width: 252px;
+  flex: 0 0 252px;
+}
+
+.passengerField {
+  width: 200px;
+  flex: 0 0 200px;
+}
+
+.divider {
+  width: 1px;
+  height: 100%;
+  flex: 0 0 1px;
+  background: #cbd4e6;
+}
+
+.inputShell,
+.fieldButton {
+  display: flex;
+  width: 100%;
+  height: 48px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 4px;
+  color: #7c8db0;
+  background: #fff;
+  font: 400 18px/1 "Nunito Sans", sans-serif;
+  text-align: left;
+}
+
+.fieldButton {
+  cursor: pointer;
+  outline: 0;
+}
+
+.inputShell img,
+.fieldButton img {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+}
+
+.inputShell input {
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  border: 0;
+  outline: 0;
+  color: #36374a;
+  background: transparent;
+  font: inherit;
+}
+
+.inputShell input::placeholder {
+  color: #7c8db0;
+  opacity: 1;
+}
+
+.activeField > .inputShell,
+.activeField > .fieldButton {
+  box-shadow: inset 0 0 0 2px #605dec;
+}
+
+.fieldButton span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.invalidField > .inputShell,
+.invalidField > .fieldButton {
+  box-shadow: inset 0 0 0 2px #d14343;
+}
+
+.flexField > small,
+.scheduleField > small,
+.passengerField > small {
+  position: absolute;
+  top: 54px;
+  left: 12px;
+  z-index: 8;
+  color: #d14343;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.searchButton,
+.doneButton {
+  height: 48px;
+  flex: 0 0 auto;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 4px;
+  color: #fafafa;
+  background: #605dec;
+  font: 400 18px/1 "Nunito Sans", sans-serif;
+  cursor: pointer;
+}
+
+.searchButton:hover,
+.doneButton:hover {
+  background: #4f4bd7;
+}
+
+.cityPopover {
+  position: absolute;
+  top: 49px;
+  left: 24px;
+  z-index: 10;
+  width: calc(100% - 24px);
+  height: 312px;
+  overflow: hidden;
+  border: 1px solid #cbd4e6;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow:
+    0 2px 4px rgba(7, 4, 146, 0.1),
+    0 24px 60px rgba(6, 47, 125, 0.05),
+    0 12px 24px rgba(27, 59, 119, 0.05);
+}
+
+.cityOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+
+.cityOptions button {
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  color: #27273f;
+  background: #fff;
+  font: 400 16px/1 "Nunito Sans", sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cityOptions .highlightedOption,
+.cityOptions button:hover {
+  color: #f6f6fe;
+  background: #605dec;
+}
+
+.passengerPopover {
+  position: absolute;
+  top: 49px;
+  left: 24px;
+  z-index: 10;
+  display: flex;
+  width: 240px;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid #cbd4e6;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow:
+    0 2px 4px rgba(7, 4, 146, 0.1),
+    0 24px 60px rgba(6, 47, 125, 0.05),
+    0 12px 24px rgba(27, 59, 119, 0.05);
+}
+
+.passengerRow {
+  display: grid;
+  grid-template-columns: 1fr 32px 32px 32px;
+  align-items: center;
+  gap: 8px;
+  color: #6e7491;
+  font: 400 16px/1 "Nunito Sans", sans-serif;
+}
+
+.passengerRow button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: #fafafa;
+  cursor: pointer;
+}
+
+.passengerRow strong {
+  font-size: 18px;
+  font-weight: 400;
+  text-align: center;
+}
+
+.datePicker {
+  position: absolute;
+  top: -20px;
+  left: -274px;
+  z-index: 12;
+  width: 642px;
+  overflow: hidden;
+  border: 1px solid #cbd4e6;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow:
+    0 2px 4px rgba(7, 4, 146, 0.1),
+    0 24px 60px rgba(6, 47, 125, 0.05),
+    0 12px 24px rgba(27, 59, 119, 0.05);
+}
+
+.datePickerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 20px 16px;
+  border-bottom: 1px solid #e9e8fc;
+}
+
+.radioGroup {
+  display: flex;
+  gap: 16px;
+}
+
+.radioGroup button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  border: 0;
+  color: #6e7491;
+  background: transparent;
+  font: 400 16px/1 "Nunito Sans", sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.radio,
+.radioActive {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #6e7491;
+  border-radius: 50%;
+}
+
+.radioActive::after {
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: #605dec;
+  content: "";
+}
+
+.dateFieldPreview {
+  display: flex;
+  width: 252px;
+  height: 48px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 2px solid #605dec;
+  border-radius: 4px;
+  color: #6e7491;
+  font: 400 16px/1 "Nunito Sans", sans-serif;
+}
+
+.dateFieldPreview span {
+  white-space: nowrap;
+}
+
+.calendars {
+  display: grid;
+  grid-template-columns: 32px 1fr 1fr 32px;
+  align-items: center;
+  padding: 8px 8px 16px;
+}
+
+.monthArrow {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  color: #6e7491;
+  background: transparent;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.calendarMonth {
+  padding: 16px;
+}
+
+.calendarMonth > strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #000;
+  font: 600 14px/1 "Nunito Sans", sans-serif;
+}
+
+.calendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 32px);
+}
+
+.weekDay,
+.calendarDay {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 0;
+  color: #27273f;
+  background: #fff;
+  font: 400 14px/1 "Nunito Sans", sans-serif;
+}
+
+.weekDay {
+  font-weight: 600;
+}
+
+.calendarDay {
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.calendarDay:hover {
+  background: #f6f6fe;
+}
+
+.outsideMonth {
+  color: #7c8db0;
+}
+
+.inRange {
+  border-radius: 0;
+  background: #f6f6fe;
+}
+
+.selectedDay {
+  color: #fff;
+  background: #605dec;
+  border-radius: 50%;
+}
+
+@media (max-width: 1000px) {
+  .hero {
+    height: auto;
+    min-height: 700px;
+    justify-content: flex-start;
+    padding: 64px 24px 120px;
+  }
+
+  .heroTitle {
+    height: auto;
+  }
+
+  .controls {
+    width: min(642px, 100%);
+    height: auto;
+    flex-wrap: wrap;
+  }
+
+  .flexField {
+    flex-basis: calc(50% - 1px);
+  }
+
+  .scheduleField,
+  .passengerField {
+    flex: 1 1 40%;
+    width: auto;
+  }
+
+  .controls > .divider {
+    display: none;
+  }
+
+  .searchButton {
+    width: 100%;
+  }
+
+  .datePicker {
+    top: 49px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 680px) {
+  .hero {
+    gap: 28px;
+    min-height: 640px;
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .flexField,
+  .scheduleField,
+  .passengerField {
+    width: 100%;
+  }
+
+  .datePicker {
+    width: min(642px, calc(100vw - 24px));
+  }
+
+  .datePickerHeader {
+    flex-wrap: wrap;
+  }
+
+  .dateFieldPreview {
+    order: 3;
+    width: calc(100% - 72px);
+  }
+
+  .calendars {
+    grid-template-columns: 24px 1fr 24px;
+  }
+
+  .calendarMonth + .calendarMonth {
+    display: none;
+  }
+
+  .calendarGrid {
+    grid-template-columns: repeat(7, minmax(28px, 32px));
+  }
+
+  .weekDay,
+  .calendarDay {
+    width: 100%;
+  }
+}

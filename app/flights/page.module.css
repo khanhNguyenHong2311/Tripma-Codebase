@@ -1,0 +1,518 @@
+.page {
+  min-height: calc(100vh - 80px);
+  padding: 56px 64px 96px;
+  color: #27273f;
+  background: #fff;
+  font-family: "Nunito Sans", sans-serif;
+}
+
+.criteria {
+  display: flex;
+  width: 872px;
+  height: 48px;
+  align-items: flex-start;
+  overflow: hidden;
+  border: 1px solid #cbd4e6;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 2px 2px rgba(28, 5, 77, 0.05), 0 12px 8px rgba(0, 0, 0, 0.02);
+}
+
+.criteriaFlexible,
+.criteriaDates {
+  display: flex;
+  height: 48px;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  color: #7c8db0;
+  font-size: 18px;
+}
+
+.criteriaFlexible {
+  flex: 1 1 0;
+}
+
+.criteriaDates {
+  width: 252px;
+  flex: 0 0 252px;
+}
+
+.criteriaFlexible img,
+.criteriaDates img {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+}
+
+.criteriaFlexible span,
+.criteriaDates span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.criteriaDivider {
+  width: 1px;
+  height: 100%;
+  flex: 0 0 1px;
+  background: #cbd4e6;
+}
+
+.criteriaSearch {
+  display: grid;
+  height: 48px;
+  place-items: center;
+  padding: 0 20px;
+  border-radius: 4px;
+  color: #fafafa;
+  background: #605dec;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+.filters {
+  display: flex;
+  width: 704px;
+  height: 38px;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.filters button {
+  display: flex;
+  height: 38px;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px 8px 16px;
+  border: 1px solid #cbd4e6;
+  border-radius: 4px;
+  color: #27273f;
+  background: #fff;
+  font: 400 16px/1 "Nunito Sans", sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.filters button > span {
+  width: 0;
+  height: 0;
+  border-top: 4px solid #6e7491;
+  border-right: 4px solid transparent;
+  border-left: 4px solid transparent;
+}
+
+.resultsLayout {
+  display: grid;
+  grid-template-columns: 872px 400px;
+  gap: 40px;
+  align-items: start;
+  margin-top: 48px;
+}
+
+.flightResults {
+  min-width: 0;
+}
+
+.flightSection + .flightSection {
+  margin-top: 72px;
+}
+
+.flightSection h2,
+.insights h2 {
+  margin: 0 0 16px 12px;
+  color: #6e7491;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 25px;
+}
+
+.scrollingTable {
+  width: 872px;
+  height: 456px;
+  overflow-y: auto;
+  border: 1px solid #e9e8fc;
+  border-radius: 12px;
+  background: #fff;
+  scrollbar-color: #cbd4e6 transparent;
+  scrollbar-width: thin;
+}
+
+.expandedTable {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+
+.flightTable {
+  padding: 16px;
+}
+
+.flightRow {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  min-height: 64px;
+  padding: 4px 16px;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.flightRow:hover {
+  background: #fafafe;
+}
+
+.airlineImage {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.flightData {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 16px;
+  font-size: 16px;
+}
+
+.primaryData,
+.secondaryData {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 34px;
+}
+
+.primaryData {
+  color: #27273f;
+}
+
+.secondaryData {
+  color: #7c8db0;
+}
+
+.primaryData span,
+.secondaryData span,
+.secondaryData time {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.primaryData span:nth-child(n+3),
+.secondaryData span:nth-child(n+3) {
+  text-align: right;
+}
+
+.rowDivider {
+  height: 9px;
+  padding: 4px 0;
+}
+
+.rowDivider::after {
+  display: block;
+  height: 1px;
+  background: #e9e8fc;
+  content: "";
+}
+
+.emptyList {
+  display: grid;
+  min-height: 454px;
+  place-items: center;
+  color: #7c8db0;
+  font-size: 16px;
+}
+
+.showFlightsButton {
+  display: block;
+  height: 48px;
+  margin: 24px 0 0 auto;
+  padding: 12px 20px;
+  border: 1px solid #605dec;
+  border-radius: 4px;
+  color: #605dec;
+  background: #fff;
+  font: 400 18px/1 "Nunito Sans", sans-serif;
+  cursor: pointer;
+}
+
+.routeMap {
+  display: block;
+  width: 872px;
+  height: 171px;
+  margin-top: 48px;
+  border: 1px solid #cbd4e6;
+  border-radius: 4px;
+}
+
+.insights {
+  width: 400px;
+}
+
+.insights > h2:first-child {
+  margin-left: 1px;
+}
+
+.priceGrid {
+  display: grid;
+  width: 397px;
+  grid-template-columns: repeat(6, 65px);
+  grid-auto-rows: 40px;
+  gap: 1px;
+  padding: 1px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #e9e8fc;
+}
+
+.priceGrid span,
+.priceGrid strong {
+  display: grid;
+  place-items: center;
+  color: #6e7491;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.priceGrid strong {
+  color: #52556f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.historyTitle {
+  margin-top: 36px !important;
+  margin-left: 1px !important;
+}
+
+.priceHistory {
+  position: relative;
+  width: 400px;
+  height: 192px;
+  overflow: hidden;
+  border: 1px solid #e9e8fc;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.historyLabels {
+  position: absolute;
+  top: 23px;
+  bottom: 22px;
+  left: 15px;
+  z-index: 2;
+  display: flex;
+  width: 32px;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #7c8db0;
+  font-size: 10px;
+  line-height: 16px;
+  text-align: right;
+}
+
+.historyLines {
+  position: absolute;
+  top: 31px;
+  right: 15px;
+  bottom: 30px;
+  left: 59px;
+  background: repeating-linear-gradient(to bottom, #e9e8fc 0 1px, transparent 1px 43px);
+}
+
+.historyFill,
+.historyLine {
+  position: absolute;
+  right: 32px;
+  left: 68px;
+  width: 300px;
+}
+
+.historyFill {
+  top: 30px;
+  height: 130px;
+}
+
+.historyLine {
+  top: 29px;
+  height: 70px;
+}
+
+.priceRating {
+  margin-top: 36px;
+}
+
+.priceRating > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.priceRating h2 {
+  margin: 0;
+}
+
+.priceRating > div span {
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #fff;
+  background: #5cd6c0;
+  font-size: 12px;
+}
+
+.priceRating p,
+.priceRating small {
+  display: block;
+  margin-top: 12px;
+  color: #6e7491;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.priceRating small {
+  color: #7c8db0;
+}
+
+.state {
+  width: min(560px, 100%);
+  margin: 96px auto;
+  padding: 46px 32px;
+  border: 1px solid #e9e8fc;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 12px 24px rgba(27, 59, 119, 0.05);
+}
+
+.state h1 {
+  margin-bottom: 10px;
+  color: #6e7491;
+  font-size: 24px;
+}
+
+.state p {
+  color: #7c8db0;
+  line-height: 1.6;
+}
+
+.state a {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 12px 20px;
+  border-radius: 4px;
+  color: #fff;
+  background: #605dec;
+  text-decoration: none;
+}
+
+.errorState {
+  border-color: #d14343;
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  margin: 0 auto 20px;
+  border: 3px solid #e9e8fc;
+  border-top-color: #605dec;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 1400px) {
+  .page {
+    padding-right: 32px;
+    padding-left: 32px;
+  }
+
+  .resultsLayout {
+    grid-template-columns: minmax(0, 872px) minmax(320px, 400px);
+  }
+}
+
+@media (max-width: 1180px) {
+  .resultsLayout {
+    grid-template-columns: minmax(0, 872px);
+  }
+
+  .insights {
+    display: none;
+  }
+}
+
+@media (max-width: 940px) {
+  .page {
+    padding: 24px 16px 72px;
+  }
+
+  .criteria,
+  .scrollingTable,
+  .routeMap {
+    width: 100%;
+  }
+
+  .criteria {
+    height: auto;
+    flex-wrap: wrap;
+  }
+
+  .criteriaFlexible,
+  .criteriaDates {
+    flex: 1 1 40%;
+    width: auto;
+  }
+
+  .criteriaDivider {
+    display: none;
+  }
+
+  .criteriaSearch {
+    width: 100%;
+  }
+
+  .filters {
+    width: 100%;
+    height: auto;
+    flex-wrap: wrap;
+  }
+
+  .primaryData,
+  .secondaryData {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .flightRow {
+    grid-template-columns: 32px minmax(0, 1fr);
+    padding-right: 4px;
+    padding-left: 4px;
+  }
+
+  .airlineImage {
+    width: 32px;
+    height: 32px;
+  }
+
+  .flightData {
+    padding-right: 4px;
+    padding-left: 4px;
+    font-size: 13px;
+  }
+
+  .primaryData,
+  .secondaryData {
+    grid-template-columns: 1fr 1.4fr 0.8fr 0.8fr;
+    gap: 8px;
+  }
+}
