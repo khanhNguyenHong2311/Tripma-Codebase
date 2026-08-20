@@ -188,4 +188,3 @@ erDiagram
 * `Flight.type` and other booleans are plain `Boolean`, not string enums — there are no Prisma `enum` types in this schema.
 * No explicit `onDelete` rules are defined. Default Prisma/PostgreSQL behavior depends on whether each relation is optional or required.
 * `User.password` is nullable because Google-authenticated users have no local password.
-
