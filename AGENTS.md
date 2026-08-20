@@ -69,7 +69,7 @@ fix(booking): correct baggage fee calculation
   codebase marks some of these with `BR-<AREA>-<NUMBER>` or `UC-<NUMBER>`
   tags referencing the spec — keep that convention when it applies).
 * Before generating or editing any Prisma model, always read both
-  `prisma/schema.prisma` (current state) and `rules/Database_summary.md`
+  `prisma/schema.prisma` (current state) and `Database_summary.md`
   (real schema) together — never rely on one alone.
 ### Example Prompts
 
