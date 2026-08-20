@@ -1,4 +1,4 @@
-# 📘 Database – `tripma` (PostgreSQL via Prisma) — real schema, to be added into prisma/schema.prisma
+# 📘 Database – `tripma` 
 
 ## **Entities & Relationships (Detailed Definition)**
 
@@ -161,11 +161,11 @@ FlightDeals, UniquePlaces — standalone (no FK), used for homepage content
 erDiagram
     User ||--o{ Account : "has"
     User ||--o{ CommentSection : "writes"
-    User ||--o{ Booking : "makes (optional)"
+    User o|--o{ Booking : "makes (optional)"
 
     Flight ||--o{ Seat : "has"
     Flight ||--o{ Booking : "departing"
-    Flight ||--o{ Booking : "returning (optional)"
+    Flight o|--o{ Booking : "returning (optional)"
 
     Booking ||--o{ PassengerInfo : "contains"
     Booking ||--o{ PaymentInfo : "paid via"
