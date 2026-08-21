@@ -43,7 +43,7 @@ fix(booking): correct baggage fee calculation
 
 ## 2. Codex AI Generation Rules
 
-> Rules specific to Cursor IDE for generating code consistent with this
+> Rules specific to Codex IDE for generating code consistent with this
 > Next.js codebase.
 
 ### General Behavior
